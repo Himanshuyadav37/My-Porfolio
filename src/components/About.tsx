@@ -4,7 +4,7 @@ import { Bot, Database, Cpu } from 'lucide-react';
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-24 px-6 max-w-6xl mx-auto border-t border-[#262626]">
+    <section id="about" className="py-24 px-6 max-w-6xl mx-auto border-t border-white/5">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* Left Side: Category Label & Large Subheading */}
         <div className="lg:col-span-4 flex flex-col justify-between">
@@ -24,21 +24,21 @@ export const About: React.FC = () => {
         {/* Right Side: Detailed Professional Narrative */}
         <div className="lg:col-span-8 flex flex-col gap-8 text-base text-[#A1A1AA] font-light leading-relaxed">
           <p>
-            As a Computer Science student, I have focused my development path on the rapidly evolving landscape of <strong className="text-white font-medium">Generative AI and Agentic Systems</strong>. Rather than just wrapping API endpoints, I specialize in bridging the gap between raw foundation models and production-ready applications.
+            As a Computer Science student, I have focused my development path on the intersection of <strong className="text-white font-medium">Generative AI, Agentic Systems, and Full-Stack Engineering</strong>. Rather than just wrapping API endpoints, I specialize in bridging the gap between raw foundation models, modern MERN architectures, and production-ready applications.
           </p>
           <p>
-            My engineering focus lies in designing sophisticated multi-agent orchestrations using <strong className="text-white font-medium">LangGraph</strong>, implementing highly-performant backends with <strong className="text-white font-medium">FastAPI and Python</strong>, and structuring optimized <strong className="text-white font-medium">Retrieval-Augmented Generation (RAG)</strong> systems. I build software architectures that allow autonomous agents to plan, make tool calls, and reference persistent vector stores securely.
+            My engineering focus lies in designing sophisticated multi-agent orchestrations using <strong className="text-white font-medium">LangGraph</strong>, implementing highly-performant backends with <strong className="text-white font-medium">FastAPI and Node.js</strong>, and building robust client interfaces with <strong className="text-white font-medium">React and Tailwind</strong>. I construct reliable MERN applications and RAG systems that allow autonomous agents to plan, interact with databases (MongoDB/PostgreSQL), and process stateful memory securely.
           </p>
           <p>
-            I am driven by clean code principles, containerized deployments, and robust infrastructure. Through rigorous project development and continuously studying modern AI architectures (including MCP and Multi-Agent frameworks), I aim to build systems that solve real-world problems.
+            I am driven by core software engineering principles, containerized deployments, and modular layouts. By integrating GenAI intelligence directly into full-stack web applications and applying rigorous algorithm design, I aim to build end-to-end software architectures that solve complex real-world challenges.
           </p>
         </div>
       </div>
 
       {/* Focus Pillars (Row of 3 cards) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
-        <Card glow hoverEffect className="flex flex-col gap-4">
-          <div className="p-3 bg-[#0B0B0B] border border-[#262626] rounded-lg w-fit">
+        <Card glow hoverEffect className="flex flex-col gap-4 border-[#262626]">
+          <div className="p-3 bg-[#0B0B0B] border border-white/5 rounded-lg w-fit shadow-inner">
             <Bot className="w-5 h-5 text-white" />
           </div>
           <h4 className="font-display font-semibold text-lg text-white">Agentic Orchestration</h4>
@@ -47,8 +47,8 @@ export const About: React.FC = () => {
           </p>
         </Card>
 
-        <Card glow hoverEffect className="flex flex-col gap-4">
-          <div className="p-3 bg-[#0B0B0B] border border-[#262626] rounded-lg w-fit">
+        <Card glow hoverEffect className="flex flex-col gap-4 border-[#262626]">
+          <div className="p-3 bg-[#0B0B0B] border border-white/5 rounded-lg w-fit shadow-inner">
             <Database className="w-5 h-5 text-white" />
           </div>
           <h4 className="font-display font-semibold text-lg text-white">Advanced RAG Pipelines</h4>
@@ -57,8 +57,8 @@ export const About: React.FC = () => {
           </p>
         </Card>
 
-        <Card glow hoverEffect className="flex flex-col gap-4">
-          <div className="p-3 bg-[#0B0B0B] border border-[#262626] rounded-lg w-fit">
+        <Card glow hoverEffect className="flex flex-col gap-4 border-[#262626]">
+          <div className="p-3 bg-[#0B0B0B] border border-white/5 rounded-lg w-fit shadow-inner">
             <Cpu className="w-5 h-5 text-white" />
           </div>
           <h4 className="font-display font-semibold text-lg text-white">Production AI Backends</h4>

@@ -39,19 +39,19 @@ export const TechStack: React.FC = () => {
       ],
     },
     {
-      title: 'Backend Engineering',
+      title: 'Backend & MERN Stack',
       icon: <Server className="w-5 h-5 text-white" />,
-      skills: ['FastAPI', 'Node.js', 'Express.js', 'REST APIs', 'SQL'],
+      skills: ['FastAPI', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'REST APIs', 'SQL'],
     },
     {
-      title: 'Programming Languages',
+      title: 'Software Engineering & Core CS',
       icon: <Code className="w-5 h-5 text-white" />,
-      skills: ['Python', 'Java', 'SQL (PostgreSQL / MySQL)'],
+      skills: ['Data Structures & Algorithms (DSA)', 'Object-Oriented Programming (OOP)', 'Python', 'Java', 'SQL (PostgreSQL / MySQL)'],
     },
     {
       title: 'Frontend Development',
       icon: <AppWindow className="w-5 h-5 text-white" />,
-      skills: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS'],
+      skills: ['React', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'HTML5', 'CSS3'],
     },
     {
       title: 'DevOps & Infrastructure',
@@ -61,7 +61,7 @@ export const TechStack: React.FC = () => {
   ];
 
   return (
-    <section id="tech-stack" className="py-24 px-6 max-w-6xl mx-auto border-t border-[#262626]">
+    <section id="tech-stack" className="py-24 px-6 max-w-6xl mx-auto border-t border-white/5">
       <div className="mb-12">
         <span className="text-xs uppercase tracking-widest text-[#A1A1AA] font-semibold font-display">
           02 / Expertise
@@ -82,36 +82,35 @@ export const TechStack: React.FC = () => {
             glow
             hoverEffect
             className={`
-              flex flex-col gap-6
-              ${cat.highlighted ? 'lg:col-span-2 border-white/20 bg-gradient-to-br from-[#151515] to-[#1a1a1a]' : ''}
+              flex flex-col gap-6 transition-all duration-300
+              ${cat.highlighted ? 'lg:col-span-2 border-white/10 bg-gradient-to-br from-[#151515] to-[#1a1c1e] shadow-lg shadow-black/40' : 'border-[#262626]'}
             `}
           >
-            <div className="flex items-center gap-3 border-b border-[#262626] pb-4">
-              <div className="p-2.5 bg-[#0B0B0B] border border-[#262626] rounded-lg">
+            <div className="flex items-center gap-3 border-b border-white/5 pb-4">
+              <div className="p-2.5 bg-[#0B0B0B] border border-white/5 rounded-lg shadow-inner">
                 {cat.icon}
               </div>
               <h4 className="font-display font-semibold text-lg text-white">
                 {cat.title}
               </h4>
               {cat.highlighted && (
-                <span className="ml-auto text-[10px] uppercase tracking-wider font-semibold bg-white text-black px-2 py-0.5 rounded">
+                <span className="ml-auto text-[9px] uppercase tracking-widest font-bold bg-white text-black px-2.5 py-1 rounded-full shadow-sm">
                   Core Focus
                 </span>
               )}
             </div>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2">
               {cat.skills.map((skill) => (
                 <span
                   key={skill}
                   className={`
-                    text-xs font-mono px-3 py-1.5 rounded-md border
+                    text-xs font-mono px-3 py-1.5 rounded-md border transition-all duration-200 cursor-default select-none
                     ${
                       cat.highlighted
-                        ? 'border-[#333333] hover:border-white/40 hover:text-white bg-[#0B0B0B]/40'
-                        : 'border-[#262626] hover:border-[#404040] hover:text-white bg-[#0B0B0B]/20'
+                        ? 'border-white/10 text-white/80 hover:text-white hover:border-white/30 hover:bg-white/5 bg-[#0B0B0B]/40'
+                        : 'border-white/5 text-[#A1A1AA] hover:text-white hover:border-white/20 hover:bg-white/[0.02] bg-[#0b0b0b]/20'
                     }
-                    text-[#A1A1AA] transition-colors cursor-default
                   `}
                 >
                   {skill}

@@ -66,9 +66,9 @@ export const Contact: React.FC = () => {
         {/* Right Contact Grid */}
         <div className="lg:col-span-7 flex flex-col gap-6">
           {/* Email Card (With Copy Action) */}
-          <Card glow hoverEffect className="p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <Card glow hoverEffect className="p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-[#262626]">
             <div className="flex items-center gap-4">
-              <div className="p-3 bg-[#0b0b0b] border border-[#262626] rounded-xl text-white">
+              <div className="p-3 bg-[#0b0b0b] border border-white/5 rounded-xl text-white shadow-inner">
                 <Mail className="w-5 h-5" />
               </div>
               <div>
@@ -86,7 +86,11 @@ export const Contact: React.FC = () => {
 
             <button
               onClick={handleCopyEmail}
-              className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider text-black bg-white px-4 py-2.5 rounded-lg hover:bg-neutral-200 transition-colors w-full sm:w-auto self-end sm:self-auto"
+              className={`flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider px-4 py-2.5 rounded-lg transition-all duration-300 w-full sm:w-auto self-end sm:self-auto hover:scale-105 active:scale-95 shadow-sm ${
+                copied
+                  ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/10'
+                  : 'bg-white text-[#0B0B0B] hover:bg-neutral-200'
+              }`}
             >
               {copied ? (
                 <>
@@ -108,10 +112,10 @@ export const Contact: React.FC = () => {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-4 rounded-xl border border-[#262626] bg-[#151515] hover:border-[#404040] hover:bg-[#1a1a1a] transition-all duration-200 group"
+                className="flex items-center justify-between p-4 rounded-xl border border-white/5 bg-[#151515] hover:border-white/15 hover:bg-[#181818] hover:-translate-y-1 hover:shadow-lg hover:shadow-black/40 transition-all duration-300 group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-[#0b0b0b] border border-[#262626] rounded-lg text-[#A1A1AA] group-hover:text-white transition-colors">
+                  <div className="p-2 bg-[#0b0b0b] border border-white/5 rounded-lg text-[#A1A1AA] group-hover:text-white group-hover:border-white/10 transition-colors shadow-inner">
                     {social.icon}
                   </div>
                   <div>
@@ -123,7 +127,7 @@ export const Contact: React.FC = () => {
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-white transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-white transition-colors duration-200" />
               </a>
             ))}
           </div>

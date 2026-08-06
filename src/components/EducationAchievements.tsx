@@ -4,6 +4,10 @@ import { GraduationCap, Calendar, Star } from 'lucide-react';
 export const EducationAchievements: React.FC = () => {
   const achievements = [
     {
+      title: '150+ LeetCode Solved',
+      desc: 'Solved 150+ coding challenges, demonstrating strong foundational skills in Data Structures, Algorithms, and optimization.'
+    },
+    {
       title: 'Production-Grade AI Apps',
       desc: 'Architected and built multiple end-to-end, high-concurrency LLM platforms with real-world utility.'
     },
@@ -26,7 +30,7 @@ export const EducationAchievements: React.FC = () => {
   ];
 
   return (
-    <section id="education" className="py-24 px-6 max-w-6xl mx-auto border-t border-[#262626]">
+    <section id="education" className="py-24 px-6 max-w-6xl mx-auto border-t border-white/5">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* Left Side: Education */}
         <div className="lg:col-span-5 flex flex-col gap-6">
@@ -39,9 +43,9 @@ export const EducationAchievements: React.FC = () => {
             </h3>
           </div>
 
-          <Card glow hoverEffect className="flex flex-col gap-6 mt-6">
+          <Card glow hoverEffect className="flex flex-col gap-6 mt-6 border-[#262626]">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-[#0B0B0B] border border-[#262626] rounded-lg">
+              <div className="p-2.5 bg-[#0B0B0B] border border-white/5 rounded-lg shadow-inner">
                 <GraduationCap className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -54,7 +58,7 @@ export const EducationAchievements: React.FC = () => {
               </div>
             </div>
 
-            <div className="border-t border-[#262626] pt-4 flex flex-col gap-3">
+            <div className="border-t border-white/5 pt-4 flex flex-col gap-3">
               <div className="flex justify-between items-center text-xs">
                 <span className="text-[#A1A1AA]">Major:</span>
                 <span className="text-white font-medium">Computer Science Engineering</span>
@@ -90,9 +94,9 @@ export const EducationAchievements: React.FC = () => {
             {achievements.map((ach, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-4 p-4 rounded-lg border border-[#262626] bg-[#151515] hover:border-[#404040] transition-colors duration-200"
+                className="flex items-start gap-4 p-4 rounded-lg border border-white/5 bg-[#151515] hover:border-white/15 hover:bg-[#181818] hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
               >
-                <div className="p-2 bg-[#0B0B0B] border border-[#262626] rounded-md mt-0.5">
+                <div className="p-2 bg-[#0B0B0B] border border-white/5 rounded-md mt-0.5 shadow-inner">
                   <Star className="w-3.5 h-3.5 text-white" />
                 </div>
                 <div>

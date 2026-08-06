@@ -62,7 +62,7 @@ export const WorkFocus: React.FC = () => {
   ];
 
   return (
-    <section id="focus" className="py-24 px-6 max-w-6xl mx-auto border-t border-[#262626]">
+    <section id="focus" className="py-24 px-6 max-w-6xl mx-auto border-t border-white/5">
       <div className="mb-12">
         <span className="text-xs uppercase tracking-widest text-[#A1A1AA] font-semibold font-display">
           06 / Focus Areas
@@ -77,12 +77,12 @@ export const WorkFocus: React.FC = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {focusAreas.map((area) => (
-          <Card key={area.index} glow hoverEffect className="flex flex-col justify-between gap-6 p-6 min-h-[220px]">
+          <Card key={area.index} glow hoverEffect className="flex flex-col justify-between gap-6 p-6 min-h-[220px] border-[#262626]">
             <div className="flex justify-between items-start">
-              <span className="text-[10px] font-mono text-[#A1A1AA] border border-[#262626] px-2 py-0.5 rounded bg-[#0b0b0b]">
+              <span className="text-[10px] font-mono text-[#A1A1AA] border border-white/5 px-2 py-0.5 rounded bg-[#0b0b0b]">
                 {area.index}
               </span>
-              <div className="p-2 bg-[#0b0b0b] border border-[#262626] rounded-md">
+              <div className="p-2 bg-[#0b0b0b] border border-white/5 rounded-md shadow-inner">
                 {area.icon}
               </div>
             </div>
