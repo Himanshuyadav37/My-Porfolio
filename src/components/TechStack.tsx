@@ -1,5 +1,6 @@
 import React from 'react';
 import { Card } from './ui/Card';
+import { Reveal } from './ui/Reveal';
 import { Cpu, Code, Server, AppWindow, Cloud } from 'lucide-react';
 
 interface TechCategory {
@@ -13,7 +14,7 @@ export const TechStack: React.FC = () => {
   const categories: TechCategory[] = [
     {
       title: 'AI & Generative AI',
-      icon: <Cpu className="w-5 h-5 text-white" />,
+      icon: <Cpu className="w-5 h-5 text-indigo-400" />,
       highlighted: true,
       skills: [
         'LLMs',
@@ -40,7 +41,7 @@ export const TechStack: React.FC = () => {
     },
     {
       title: 'Backend & MERN Stack',
-      icon: <Server className="w-5 h-5 text-white" />,
+      icon: <Server className="w-5 h-5 text-emerald-400" />,
       skills: ['FastAPI', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'REST APIs', 'SQL'],
     },
     {
@@ -61,63 +62,66 @@ export const TechStack: React.FC = () => {
   ];
 
   return (
-    <section id="tech-stack" className="py-24 px-6 max-w-6xl mx-auto border-t border-white/5">
-      <div className="mb-12">
-        <span className="text-xs uppercase tracking-widest text-[#A1A1AA] font-semibold font-display">
+    <section id="tech-stack" className="py-24 sm:py-32 px-6 max-w-6xl mx-auto border-t border-white/[0.06]">
+      <Reveal className="mb-12 sm:mb-14">
+        <span className="text-xs font-mono uppercase tracking-widest text-indigo-400 font-semibold">
           02 / Expertise
         </span>
-        <h3 className="font-display font-semibold text-3xl sm:text-4xl text-white mt-4">
+        <h3 className="font-display font-bold text-3xl sm:text-4xl text-white mt-3 tracking-tight">
           Tech Stack & Capabilities
         </h3>
-        <p className="text-sm text-[#A1A1AA] mt-2 font-light">
-          A curated taxonomy of my core competencies, from prompt to production pipeline.
+        <p className="text-sm sm:text-base text-[#94A3B8] mt-2 font-light max-w-xl">
+          A curated taxonomy of my core competencies, from prompt engineering to production pipelines.
         </p>
-      </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Core highlight: GenAI Section spans 2 columns */}
         {categories.map((cat, idx) => (
-          <Card
-            key={idx}
-            glow
-            hoverEffect
-            className={`
-              flex flex-col gap-6 transition-all duration-300
-              ${cat.highlighted ? 'lg:col-span-2 border-white/10 bg-gradient-to-br from-[#151515] to-[#1a1c1e] shadow-lg shadow-black/40' : 'border-[#262626]'}
-            `}
+          <Reveal
+            key={cat.title}
+            delay={0.06 * idx}
+            className={cat.highlighted ? 'lg:col-span-2' : ''}
           >
-            <div className="flex items-center gap-3 border-b border-white/5 pb-4">
-              <div className="p-2.5 bg-[#0B0B0B] border border-white/5 rounded-lg shadow-inner">
-                {cat.icon}
+            <Card
+              className={`h-full flex flex-col gap-6 ${
+                cat.highlighted
+                  ? 'border-indigo-500/20 bg-gradient-to-br from-[#0E0E12] via-[#11121A] to-[#0E0E12]'
+                  : ''
+              }`}
+            >
+              <div className="flex items-center gap-3 border-b border-white/[0.06] pb-4">
+                <div className="p-2.5 bg-[#060608] border border-white/10 rounded-xl shadow-inner">
+                  {cat.icon}
+                </div>
+                <h4 className="font-display font-semibold text-base sm:text-lg text-white">
+                  {cat.title}
+                </h4>
+                {cat.highlighted && (
+                  <span className="ml-auto text-[10px] font-mono uppercase tracking-widest font-semibold bg-white text-[#060608] px-2.5 py-1 rounded-full">
+                    Core Focus
+                  </span>
+                )}
               </div>
-              <h4 className="font-display font-semibold text-lg text-white">
-                {cat.title}
-              </h4>
-              {cat.highlighted && (
-                <span className="ml-auto text-[9px] uppercase tracking-widest font-bold bg-white text-black px-2.5 py-1 rounded-full shadow-sm">
-                  Core Focus
-                </span>
-              )}
-            </div>
 
-            <div className="flex flex-wrap gap-2">
-              {cat.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className={`
-                    text-xs font-mono px-3 py-1.5 rounded-md border transition-all duration-200 cursor-default select-none
-                    ${
-                      cat.highlighted
-                        ? 'border-white/10 text-white/80 hover:text-white hover:border-white/30 hover:bg-white/5 bg-[#0B0B0B]/40'
-                        : 'border-white/5 text-[#A1A1AA] hover:text-white hover:border-white/20 hover:bg-white/[0.02] bg-[#0b0b0b]/20'
-                    }
-                  `}
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </Card>
+              <div className="flex flex-wrap gap-2">
+                {cat.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className={`
+                      text-xs font-mono px-3 py-1.5 rounded-lg border transition-all duration-200 cursor-default select-none
+                      ${
+                        cat.highlighted
+                          ? 'border-white/10 text-white/85 hover:text-white hover:border-indigo-400/40 hover:bg-indigo-500/10 bg-[#060608]/60'
+                          : 'border-white/[0.06] text-[#94A3B8] hover:text-white hover:border-white/20 hover:bg-white/[0.04] bg-[#060608]/40'
+                      }
+                    `}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </Card>
+          </Reveal>
         ))}
       </div>
     </section>

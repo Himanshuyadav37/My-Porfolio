@@ -1,28 +1,32 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 const navLinks = [
   { label: 'About', href: '#about' },
-  { label: 'Focus', href: '#focus' },
-  { label: 'Tech Stack', href: '#tech-stack' },
+  { label: 'Expertise', href: '#tech-stack' },
   { label: 'Projects', href: '#projects' },
   { label: 'Education', href: '#education' },
+  { label: 'Focus', href: '#focus' },
   { label: 'Contact', href: '#contact' },
 ];
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenResume: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 30);
 
-      // active section detection based on current scroll position
-      const scrollPosition = window.scrollY + 120; // offset for navbar height + buffer
-      
+      const scrollPosition = window.scrollY + 160;
       let currentSection = '';
+
       for (const link of navLinks) {
         const el = document.querySelector(link.href);
         if (el) {
@@ -33,111 +37,134 @@ export const Navbar: React.FC = () => {
           }
         }
       }
-      
-      if (window.scrollY < 50) {
+
+      if (window.scrollY < 80) {
         currentSection = '';
       }
-      
+
       setActiveSection(currentSection);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const handleDownloadResume = () => {
-    window.open('/Himanshu_Resume.pdf', '_blank');
+    onOpenResume();
+  };
+
+  const handleLinkClick = () => {
+    setIsOpen(false);
   };
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-350 no-print ${
-        isScrolled
-          ? 'bg-[#0B0B0B]/75 backdrop-blur-md border-b border-white/5 py-4 shadow-lg shadow-black/30'
-          : 'bg-transparent py-6'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo/Name */}
-        <a
-          href="#"
-          className="font-display font-bold text-lg tracking-wider text-white hover:text-neutral-300 transition-colors"
-        >
-          HIMANSHU
-        </a>
-
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className={`relative text-xs font-semibold uppercase tracking-wider transition-colors duration-300 py-1.5 group ${
-                activeSection === link.href ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
-              }`}
-            >
-              {link.label}
-              <span
-                className={`absolute bottom-0 left-0 w-full h-[1.5px] bg-white transform origin-left transition-transform duration-300 ease-out ${
-                  activeSection === link.href ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                }`}
-              />
-            </a>
-          ))}
-          <button
-            onClick={handleDownloadResume}
-            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0B0B0B] bg-white px-4 py-2 rounded-md hover:bg-neutral-200 transition-all hover:scale-105 active:scale-95 shadow-md shadow-white/5"
-          >
-            Resume <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
-        {/* Mobile Toggle */}
-        <div className="md:hidden">
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="text-white hover:text-[#A1A1AA] transition-colors focus:outline-none p-1"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      <div
-        className={`md:hidden fixed inset-0 top-[60px] bg-[#0B0B0B]/95 backdrop-blur-lg z-40 transition-all duration-300 border-t border-white/5 ${
-          isOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
+    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
+      <nav
+        className={`pointer-events-auto mx-auto transition-all duration-500 ease-out ${
+          isScrolled
+            ? 'max-w-4xl rounded-full bg-[#0E0E12]/80 backdrop-blur-xl border border-white/10 px-5 py-2.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.8)]'
+            : 'max-w-6xl rounded-2xl bg-transparent px-2 py-3'
         }`}
       >
-        <div className="flex flex-col gap-6 p-8 h-full">
-          {navLinks.map((link, idx) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              style={{ transitionDelay: `${idx * 50}ms` }}
-              className={`text-xl font-medium tracking-wide border-b border-white/5 pb-2 transition-all transform ${
-                isOpen ? 'translate-x-0' : 'translate-x-4'
-              } ${
-                activeSection === link.href ? 'text-white font-semibold pl-2 border-l-2 border-l-white border-b-transparent' : 'text-[#A1A1AA] hover:text-white'
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
-          <button
-            onClick={() => {
-              setIsOpen(false);
-              handleDownloadResume();
-            }}
-            className="w-full flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wider text-[#0B0B0B] bg-white py-3 rounded-md hover:bg-neutral-200 transition-colors mt-4"
+        <div className="flex items-center justify-between">
+          {/* Brand Logo */}
+          <a
+            href="#"
+            className="flex items-center gap-2.5 font-display font-bold text-base sm:text-lg tracking-wider text-white hover:opacity-80 transition-opacity"
           >
-            Download Resume <ArrowUpRight className="w-4.5 h-4.5" />
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+            <span>HIMANSHU</span>
+          </a>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className={`relative px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors duration-200 rounded-full ${
+                    isActive ? 'text-white' : 'text-[#94A3B8] hover:text-white'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-white/10 border border-white/10 -z-10"
+                    />
+                  )}
+                  {link.label}
+                </a>
+              );
+            })}
+          </div>
+
+          {/* Desktop Resume CTA */}
+          <div className="hidden md:flex items-center">
+            <button
+              onClick={handleDownloadResume}
+              className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#060608] bg-white px-4 py-2 rounded-full hover:bg-neutral-200 transition-all hover:scale-105 active:scale-95 shadow-sm"
+            >
+              Resume <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden p-2 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
+            aria-label="Toggle Menu"
+          >
+            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      {/* Mobile Dropdown Drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-auto md:hidden mt-3 mx-auto max-w-lg rounded-2xl bg-[#0E0E12]/95 backdrop-blur-2xl border border-white/10 p-5 shadow-2xl"
+          >
+            <div className="flex flex-col gap-1.5">
+              {navLinks.map((link, idx) => (
+                <motion.a
+                  key={link.label}
+                  href={link.href}
+                  onClick={handleLinkClick}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: idx * 0.04 }}
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                    activeSection === link.href
+                      ? 'bg-white/10 text-white border border-white/10'
+                      : 'text-[#94A3B8] hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="w-4 h-4 opacity-40" />
+                </motion.a>
+              ))}
+              <button
+                onClick={() => {
+                  handleDownloadResume();
+                  setIsOpen(false);
+                }}
+                className="mt-3 flex items-center justify-center gap-2 w-full bg-white text-[#060608] font-semibold text-sm py-3.5 rounded-xl hover:bg-neutral-200 transition-colors"
+              >
+                Download Resume <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
